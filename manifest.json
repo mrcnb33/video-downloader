@@ -1,0 +1,17 @@
+{
+  "name": "Universal Video Downloader",
+  "short_name": "Downloader",
+  "description": "Download YouTube & Instagram videos easily.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0b0f",
+  "theme_color": "#6c63ff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%236c63ff'/><path d='M50 70 L25 40 L40 40 L40 20 L60 20 L60 40 L75 40 Z' fill='white'/></svg>",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

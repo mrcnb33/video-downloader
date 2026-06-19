@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal Video Downloader</title>
+  <meta name="description" content="Download YouTube and Instagram videos in your preferred quality — 480p, 720p, 1080p, 4K, or MP3 audio." />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0b0f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Downloader" />
+  <!-- Use generic svg icon as Apple touch icon fallback -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%236c63ff'/><path d='M50 70 L25 40 L40 40 L40 20 L60 20 L60 40 L75 40 Z' fill='white'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Bar: Theme & Donate -->
+  <nav class="top-nav">
+    <div class="theme-switch-wrapper">
+      <select id="themeSelect" class="theme-select">
+        <option value="system">System Default</option>
+        <option value="dark">Dark Mode</option>
+        <option value="light">Light Mode</option>
+      </select>
+    </div>
+    <button id="donateBtn" class="donate-btn">☕ Donate</button>
+  </nav>
+
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-icon">⬇</div>
+      <h1 class="title">Universal Video Downloader</h1>
+      <p class="subtitle">Paste a YouTube or Instagram link to get started</p>
+      <div class="platform-row">
+        <span class="pill yt">▶ YouTube</span>
+        <span class="pill ig">◉ Instagram</span>
+      </div>
+    </header>
+
+    <!-- URL Input -->
+    <div class="card input-card">
+      <div class="input-row">
+        <input id="urlInput" type="url" class="url-input" placeholder="https://www.youtube.com/watch?v=... or https://www.instagram.com/p/..." />
+        <button id="analyzeBtn" class="btn-primary">Analyze</button>
+      </div>
+      <p id="errorMsg" class="error-msg"></p>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingSection" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Analyzing video…</p>
+    </div>
+
+    <!-- Result -->
+    <div id="resultSection" class="hidden">
+
+      <!-- Video Info -->
+      <div class="card video-card">
+        <img id="thumb" class="thumb" src="" alt="thumbnail" />
+        <div class="video-details">
+          <span id="platformTag" class="platform-tag"></span>
+          <h2 id="videoTitle" class="video-title"></h2>
+          <p id="videoUploader" class="video-meta"></p>
+          <p id="videoDuration" class="video-meta"></p>
+        </div>
+      </div>
+
+      <!-- Download Options -->
+      <div class="card download-card">
+        <p class="section-label">Choose Format & Quality</p>
+
+        <div class="format-group">
+          <div class="group-label">🎬 Video + Audio</div>
+          <div class="btn-row" id="withAudioRow">
+            <button class="fmt-btn" onclick="download(480,'video-audio')"><span class="q">480p</span><span class="e">MP4</span></button>
+            <button class="fmt-btn" onclick="download(720,'video-audio')"><span class="q">720p</span><span class="e">MP4</span></button>
+            <button class="fmt-btn" onclick="download(1080,'video-audio')"><span class="q">1080p</span><span class="e">MP4</span></button>
+            <button class="fmt-btn" onclick="download(2160,'video-audio')"><span class="q">4K</span><span class="e">MP4</span></button>
+          </div>
+        </div>
+
+        <div class="format-group">
+          <div class="group-label">📹 Video Only (No Audio)</div>
+          <div class="btn-row">
+            <button class="fmt-btn" onclick="download(1080,'video-only')"><span class="q">1080p</span><span class="e">MP4</span></button>
+            <button class="fmt-btn" onclick="download(2160,'video-only')"><span class="q">4K</span><span class="e">MP4</span></button>
+          </div>
+        </div>
+
+        <div class="format-group">
+          <div class="group-label">🎵 Audio Only</div>
+          <div class="btn-row">
+            <button class="fmt-btn audio-btn" onclick="download(null,'audio')"><span class="q">MP3</span><span class="e">Audio</span></button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /result -->
+  </div><!-- /container -->
+
+  <!-- Toast -->
+  <div id="toast" class="toast">
+    <div class="toast-dots">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <span id="toastMsg">Preparing download…</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
